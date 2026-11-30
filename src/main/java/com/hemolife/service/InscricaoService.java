@@ -76,4 +76,7 @@ public class InscricaoService {
         ValidacoesNegocio.obrigatorio(usuarioId, "usuarioId");
         ValidacoesNegocio.obrigatorio(ongId, "ongId");
     }
-}
+
+        
+    }
+

@@ -18,6 +18,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Check;
 
+
+
+
 @Entity
 @Table(name = "usuarios", uniqueConstraints = @UniqueConstraint(name = "uk_usuarios_email", columnNames = "email"))
 @Check(name = "ck_usuarios_perfil", constraints = "perfil in ('admin', 'doador')")
@@ -62,9 +65,67 @@ public class Usuario {
         this.tipoSanguineo = tipoSanguineo;
         this.perfil = perfil;
     }
+    private Usuario(Builder builder) {
+        this.id = builder.id;
+        this.nome = builder.nome;
+        this.email = builder.email;
+        this.senha = builder.senha;
+        this.tipoSanguineo = builder.tipoSanguineo;
+        this.perfil = builder.perfil;
+    }
+
+
+    public static Builder builder() {
+        return new Builder();
+    }
 
     @AssertTrue(message = "Usuario doador deve possuir tipo sanguineo.")
     public boolean isTipoSanguineoValidoParaPerfil() {
         return perfil != PerfilUsuario.DOADOR || (tipoSanguineo != null && !tipoSanguineo.isBlank());
     }
+
+
+    public static class Builder {
+        private Long id;
+        private String nome;
+        private String email;
+        private String senha;
+        private String tipoSanguineo;
+        private PerfilUsuario perfil;
+
+        public Builder id(Long id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder nome(String nome) {
+            this.nome = nome;
+            return this;
+        }
+
+        public Builder email(String email) {
+            this.email = email;
+            return this;
+        }
+
+        public Builder senha(String senha) {
+            this.senha = senha;
+            return this;
+        }
+
+        public Builder tipoSanguineo(String tipoSanguineo) {
+            this.tipoSanguineo = tipoSanguineo;
+            return this;
+        }
+
+        public Builder perfil(PerfilUsuario perfil) {
+            this.perfil = perfil;
+            return this;
+        }
+
+        public Usuario build() {
+            return new Usuario(this);
+        }
+    }
+
 }
