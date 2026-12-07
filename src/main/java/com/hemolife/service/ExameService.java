@@ -45,6 +45,8 @@ public class ExameService {
         ValidacoesNegocio.obrigatorio(dataExame, "dataExame");
         ValidacoesNegocio.texto(horario, "horario");
 
+
+
         Usuario usuario = usuarioRepository.findById(usuarioId).orElseThrow(UsuarioNaoEncontradoException::new);
         Ong ong = ongRepository.findById(ongId).orElseThrow(OngNaoEncontradaException::new);
         if (!inscricaoRepository.existsByUsuarioIdAndOngId(usuarioId, ongId)) {
@@ -87,4 +89,5 @@ public class ExameService {
         exame.cancelar();
         return ExameResponse.de(exameRepository.saveAndFlush(exame));
     }
+
 }
